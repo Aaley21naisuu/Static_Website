@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloom & Brew | Café + Plant Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Bloom & Brew logo" width="36" height="36" />
+      <span>Bloom & Brew</span>
+    </a>
+
+    <!-- Hamburger (same everywhere) -->
+    <button class="nav-toggle" aria-label="Open menu" aria-controls="primaryNav" aria-expanded="false">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+
+    <nav aria-label="Primary">
+      <ul class="nav" id="primaryNav">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Sip. Shop. Grow.</h1>
+    <p>Where coffee meets greenery. Enjoy handcrafted drinks, shop beautiful plants, and join our workshops.</p>
+    <div class="hero-buttons">
+      <a href="menu.html" class="btn">Explore Menu</a>
+      <a href="shop.html" class="btn">Shop Plants</a>
+      <a href="events.html" class="btn">See Events</a>
+    </div>
+  </div>
+</section>
+
+<section class="welcome-section">
+  <h2>Welcome to Bloom & Brew</h2>
+  <p>We’re more than just a café. We’re a plant haven, a community hub, and a space to learn, sip, and grow.</p>
+  <p class="highlights">☕ Coffee 🪴 Plants 🎟️ Workshops</p>
+</section>
+
+<!-- Week’s Top Selling -->
+<section class="top-selling" aria-labelledby="top-selling-title">
+  <div class="ts-head">
+    <h2 id="top-selling-title">Week’s Top Selling</h2>
+    <div class="ts-controls">
+      <button class="ts-btn prev" aria-label="Scroll left" title="Scroll left">❮</button>
+      <button class="ts-btn next" aria-label="Scroll right" title="Scroll right">❯</button>
+    </div>
+  </div>
+
+  <div class="ts-viewport" tabindex="0" aria-roledescription="carousel" aria-label="Top selling items">
+    <ul class="ts-track" role="list">
+      <li class="ts-card" role="listitem">
+        <img src="images/menu/1.jpg" alt="Cappuccino" loading="lazy" width="240" height="240">
+        <span class="ts-label">Cappuccino</span>
+      </li>
+      <li class="ts-card" role="listitem">
+        <img src="images/menu/2.jpg" alt="Iced matcha latte" loading="lazy" width="240" height="240">
+        <span class="ts-label">Matcha Latte</span>
+      </li>
+      <li class="ts-card" role="listitem">
+        <img src="images/menu/3.jpg" alt="Monstera deliciosa plant" loading="lazy" width="240" height="240">
+        <span class="ts-label">Monstera</span>
+      </li>
+      <li class="ts-card" role="listitem">
+        <img src="images/plant/8.jpg" alt="Snake plant" loading="lazy" width="240" height="240">
+        <span class="ts-label">Snake Plant</span>
+      </li>
+      <li class="ts-card" role="listitem">
+        <img src="images/menu/10.jpg" alt="Butter croissant" loading="lazy" width="240" height="240">
+        <span class="ts-label">Croissant</span>
+      </li>
+      <li class="ts-card" role="listitem">
+        <img src="images/plant/1.jpg" alt="Fiddle-leaf fig" loading="lazy" width="240" height="240">
+        <span class="ts-label">Fiddle Leaf Fig</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Today’s Special -->
+<section class="todays-special" aria-labelledby="todays-special-title">
+  <h2 id="todays-special-title">Today’s Special</h2>
+
+  <div class="special-grid">
+    <article class="special-card" aria-label="Caramel Latte">
+      <img src="images/menu/1.jpg" alt="Caramel latte in a ceramic cup" width="560" height="420" loading="lazy">
+      <div class="special-info">
+        <h3>Caramel Latte</h3>
+        <p class="price">$6.50</p>
+      </div>
+    </article>
+
+    <article class="special-card" aria-label="Almond Croissant">
+      <img src="images/menu/10.jpg" alt="Fresh almond croissant on a plate" width="560" height="420" loading="lazy">
+      <div class="special-info">
+        <h3>Almond Croissant</h3>
+        <p class="price">$5.00</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="combo-note" role="note">
+    <p><strong>Combo Deal:</strong> Get <em>Caramel Latte + Almond Croissant</em> for <strong>$9.99</strong> — <span class="save">save $1.51</span>!</p>
+  </div>
+</section>
+
+<!-- Featured Plants -->
+<section class="featured-plants" aria-labelledby="featured-plants-title">
+  <h2 id="featured-plants-title">Featured Plants</h2>
+
+  <div class="fp-grid">
+    <article class="fp-card large">
+      <img src="images/plant/1.jpg" alt="Monstera Deliciosa in ceramic pot" loading="lazy">
+      <div class="fp-info">
+        <h3>Monstera Deliciosa</h3>
+        <p class="price">$35.00</p>
+        <p class="rating">★★★★★</p>
+      </div>
+    </article>
+
+    <article class="fp-card">
+      <img src="images/plant/2.jpg" alt="Snake Plant bundle" loading="lazy">
+      <div class="fp-info">
+        <h3>Snake Plant</h3>
+        <p class="price">$29.00</p>
+        <p class="rating">★★★★☆</p>
+      </div>
+    </article>
+
+    <article class="fp-card">
+      <img src="images/plant/3.jpg" alt="Mini glass terrarium" loading="lazy">
+      <div class="fp-info">
+        <h3>Mini Terrarium</h3>
+        <p class="price">$24.00</p>
+        <p class="rating">★★★★★</p>
+      </div>
+    </article>
+
+    <article class="fp-card">
+      <img src="images/plant/4.jpg" alt="Fiddle Leaf Fig" loading="lazy">
+      <div class="fp-info">
+        <h3>Fiddle Leaf Fig</h3>
+        <p class="price">$40.00</p>
+        <p class="rating">★★★★☆</p>
+      </div>
+    </article>
+
+    <article class="fp-card">
+      <img src="images/plant/5.jpg" alt="Succulent arrangement" loading="lazy">
+      <div class="fp-info">
+        <h3>Succulent Arrangement</h3>
+        <p class="price">$18.00</p>
+        <p class="rating">★★★★★</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Popular Drinks -->
+<section class="popular-drinks" aria-labelledby="popular-drinks-title">
+  <h2 id="popular-drinks-title">Popular Drinks</h2>
+
+  <div class="drinks-grid">
+    <article class="drink-card">
+      <img src="images/menu/4.jpg" alt="Espresso" class="drink-thumb">
+      <h3>Espresso</h3>
+      <p>Bold, rich, and perfect for a quick caffeine hit.</p>
+    </article>
+
+    <article class="drink-card">
+      <img src="images/menu/3.jpg" alt="Matcha Latte" class="drink-thumb">
+      <h3>Matcha Latte</h3>
+      <p>Earthy, energizing, and packed with antioxidants.</p>
+    </article>
+
+    <article class="drink-card">
+      <img src="images/menu/8.jpg" alt="Iced Mocha" class="drink-thumb">
+      <h3>Iced Mocha</h3>
+      <p>Chilled chocolate and coffee bliss in every sip.</p>
+    </article>
+  </div>
+
+  <a href="menu.html" class="btn btn-view-menu">View Full Menu</a>
+</section>
+
+<!-- Upcoming Events -->
+<section class="workshops" aria-labelledby="events-title">
+  <div class="wk-head">
+    <h2 id="events-title">Upcoming Events</h2>
+    <div class="wk-controls">
+      <button class="wk-btn wk-prev" aria-label="Previous">❮</button>
+      <button class="wk-btn wk-next" aria-label="Next">❯</button>
+    </div>
+  </div>
+
+  <div class="wk-viewport" tabindex="0" aria-roledescription="carousel" aria-label="Upcoming events">
+    <ul class="wk-track" role="list">
+      <li class="wk-card" role="listitem"
+          data-title="DIY Terrarium Workshop"
+          data-date="Aug 15, 2025"
+          data-desc="Build your own lush glass garden—materials included."
+          data-img="images/workshops/terrarium.jpg">
+        <img src="images/events/1.jpg" alt="DIY terrarium" loading="lazy" width="480" height="300">
+        <div class="wk-info">
+          <p class="wk-tag">Terrarium Workshop</p>
+          <h3>DIY Terrarium Workshop</h3>
+          <p>Build your own lush glass garden—materials included.</p>
+          <p class="wk-date"><strong>Date:</strong> Aug 15, 2025</p>
+          <button type="button" class="btn btn-accent event-details-btn">View Details</button>
+        </div>
+      </li>
+
+      <li class="wk-card" role="listitem"
+          data-title="Repotting 101"
+          data-date="Aug 22, 2025"
+          data-desc="Learn when and how to repot without stressing your plants."
+          data-img="images/workshops/repotting.jpg">
+        <img src="images/events/2.jpg" alt="Repotting plants" loading="lazy" width="480" height="300">
+        <div class="wk-info">
+          <p class="wk-tag">Care Basics</p>
+          <h3>Repotting 101</h3>
+          <p>Learn when and how to repot without stressing your plants.</p>
+          <p class="wk-date"><strong>Date:</strong> Aug 22, 2025</p>
+          <button type="button" class="btn btn-accent event-details-btn">View Details</button>
+        </div>
+      </li>
+
+      <li class="wk-card" role="listitem"
+          data-title="Propagation Lab"
+          data-date="Aug 29, 2025"
+          data-desc="Cuttings, water/soil rooting, and care tips to multiply plants."
+          data-img="images/workshops/propagation.jpg">
+        <img src="images/events/3.jpg" alt="Plant propagation cuttings" loading="lazy" width="480" height="300">
+        <div class="wk-info">
+          <p class="wk-tag">Hands-on Lab</p>
+          <h3>Propagation Lab</h3>
+          <p>Cuttings, water/soil rooting, and care tips to multiply plants.</p>
+          <p class="wk-date"><strong>Date:</strong> Aug 29, 2025</p>
+          <button type="button" class="btn btn-accent event-details-btn">View Details</button>
+        </div>
+      </li>
+
+      <!-- View All -->
+      <li class="wk-card cta" role="listitem">
+        <div class="wk-cta">
+          <h3>See all events</h3>
+          <p>Workshops, clinics, and more.</p>
+          <a href="events.html" class="btn btn-accent" aria-label="View all upcoming events">View All Events</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2>What Our Customers Say</h2>
+  <blockquote>“Loved the terrarium workshop! The coffee was amazing too.” – Sarah K.</blockquote>
+  <blockquote>“A perfect blend of coffee culture and plant love.” – Jason M.</blockquote>
+</section>
+
+<section class="about-site" aria-labelledby="about-site-title">
+  <h2 id="about-site-title">About our Site</h2>
+  <p>
+    Bloom & Brew connects with our community beyond store hours—sharing coffee, plants,
+    and learning. As local businesses embrace e-commerce, we’re growing with you while
+    keeping the in-store warmth and care that started it all.
+  </p>
+</section>
+
+<footer class="footer--bar" role="contentinfo">
+  <div class="footer-line footer-info">
+    <span aria-hidden="true">📍</span>
+    <span>123 Green Street, Plantville</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span aria-hidden="true">🏪</span>
+    <span>Mon–Sat: 6am–5pm</span>
+  </div>
+
+  <div class="footer-line footer-meta">
+    <span>© <span id="year"></span> Bloom & Brew</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span>Follow us:</span>
+
+    <a class="icon-btn" href="#" aria-label="Facebook">
+      <img class="icon" src="images/icons/facebook.svg" alt="">
+    </a>
+    <a class="icon-btn" href="#" aria-label="Instagram">
+      <img class="icon" src="images/icons/instagram.svg" alt="">
+    </a>
+    <a class="icon-btn" href="#/" aria-label="Twitter / X">
+      <img class="icon" src="images/icons/x.svg" alt="">
+    </a>
+  </div>
+</footer>
+
+<!-- Event Details Modal -->
+<div id="eventModal" class="item-modal" aria-hidden="true">
+  <div class="item-backdrop" data-close></div>
+  <div class="item-dialog" role="dialog" aria-modal="true" aria-labelledby="evTitle">
+    <button class="modal-close" aria-label="Close" data-close>&times;</button>
+    <div class="item-media"><img id="evImg" alt="" /></div>
+    <div class="item-body">
+      <h3 id="evTitle"></h3>
+      <p class="muted" id="evDate"></p>
+      <div class="info-group">
+        <h4>About this event</h4>
+        <p id="evDesc"></p>
+      </div>
+      <div style="margin-top:.75rem;">
+        <a href="events.html" class="btn btn-accent">See all events</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Shared JS -->
+<script src="assets/nav.js" defer></script>
+<script src="assets/ui.js" defer></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

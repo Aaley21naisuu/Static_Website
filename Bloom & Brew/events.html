@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloom & Brew | Events & Workshops</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+
+  <style>
+    /* Image-first cards  */
+    .events-list {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem;
+      padding: 16px;
+    }
+    .event-card {
+      background: #fff; width: 300px; border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(46,70,49,.15);
+      overflow: hidden; padding: 0; transition: transform .15s ease, box-shadow .15s ease; text-align: center;
+    }
+    .event-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(46,70,49,.22); }
+    .event-media img{ width:100%; height:200px; object-fit:cover; display:block; }
+    .event-body{ padding: 1rem 1rem 1.2rem; color:#2e4631; }
+    .event-date{ font-weight:700; color:#4a6b3c; }
+    .event-type{ margin:.2rem 0; color:#2e4631; font-weight:600; }
+    .event-price{ margin:.1rem 0 .25rem; font-weight:800; color:#2e4631; }
+    .event-spots{ margin:.1rem 0 .6rem; color:#6b8e23; font-weight:700; }
+    .event-card .btn-primary{ width:auto; padding:.55rem 1.1rem; border-radius:10px; }
+
+    /* Uniform event modal */
+    .event-modal[hidden]{display:none;}
+    .event-modal{position:fixed; inset:0; z-index:10000;}
+    .em-backdrop{position:absolute; inset:0; background:rgba(0,0,0,.6);}
+    .em-dialog{
+      position:relative; margin:6vh auto; background:#fff; border-radius:16px;
+      box-shadow:0 24px 60px rgba(0,0,0,.4);
+      display:grid; gap:0; width:min(96vw, 880px); height:70vh;
+      grid-template-columns:360px minmax(0,1fr); overflow:hidden;
+    }
+    .em-close{ position:absolute; top:8px; right:12px; background:transparent; border:0; font-size:2rem; line-height:1; cursor:pointer; color:#222; }
+    .em-media{ background:#f7f9f5; height:100%; display:flex; align-items:center; justify-content:center; }
+    .em-media img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .em-body{ padding:18px 20px 22px; overflow:auto; -webkit-overflow-scrolling:touch; color:#2e4631; }
+    .em-body h3{ margin:.25rem 0 .35rem; font-size:1.6rem; }
+    .em-meta{ margin:.35rem 0 1rem; color:#4a6b3c; font-weight:700; }
+    .em-desc{ margin:.25rem 0 .6rem; }
+    .em-list{ margin:.25rem 0 0; padding-left:1.1rem; color:#355a44; }
+    .em-list li{ margin:.25rem 0; }
+    @media (max-width: 820px){
+      .em-dialog{ grid-template-columns:1fr; height:88vh; }
+      .em-media{ height:260px; }
+    }
+  </style>
+</head>
+<body class="events-page">
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Bloom & Brew logo" width="36" height="36" />
+      <span>Bloom & Brew</span>
+    </a>
+
+    <!-- NEW: hamburger -->
+    <button class="nav-toggle" aria-label="Open menu" aria-controls="primaryNav" aria-expanded="false">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+
+    <nav aria-label="Primary">
+      <ul class="nav" id="primaryNav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="events.html" class="active" aria-current="page">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="events-hero" aria-label="Events hero image with text">
+  <div class="events-hero-text">
+    <h1>Workshops & Gatherings</h1>
+    <p>Join our hands-on workshops and learn to nurture your own green space.</p>
+  </div>
+</section>
+
+<!-- Upcoming Events -->
+<section class="events-calendar" aria-label="Upcoming Events">
+  <h2>Upcoming Events</h2>
+
+  <div class="events-list">
+    <!-- 1 -->
+    <article class="event-card" tabindex="0">
+      <div class="event-media">
+        <img src="images/events/1.jpg" alt="Terrarium workshop">
+      </div>
+      <div class="event-body">
+        <div class="event-date">Aug 15, 2025</div>
+        <h3>Build Your Own Terrarium</h3>
+        <p class="event-type">Workshop</p>
+        <p class="event-price">$25</p>
+        <p class="event-spots">Spots Left: 5</p>
+        <button
+          class="btn-primary view-details"
+          data-title="Build Your Own Terrarium"
+          data-date="Aug 15, 2025"
+          data-price="$25"
+          data-img="images/events/1.jpg"
+          data-desc="Create a lush glass garden from scratch. Layering, plant selection, and long-term care."
+          data-points='["All materials included","Take home your terrarium","Beginner friendly"]'
+        >View Details</button>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="event-card" tabindex="0">
+      <div class="event-media">
+        <img src="images/events/2.jpg" alt="Succulents on a table">
+      </div>
+      <div class="event-body">
+        <div class="event-date">Sep 3, 2025</div>
+        <h3>Succulent Care 101</h3>
+        <p class="event-type">Workshop</p>
+        <p class="event-price">$20</p>
+        <p class="event-spots">Spots Left: 8</p>
+        <button
+          class="btn-primary view-details"
+          data-title="Succulent Care 101"
+          data-date="Sep 3, 2025"
+          data-price="$20"
+          data-img="images/events/2.jpg"
+          data-desc="Light, water, soil — master the essentials to keep succulents thriving (and multiplying!)."
+          data-points='["Soil & potting tips","Propagation basics","Troubleshooting common issues"]'
+        >View Details</button>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="event-card" tabindex="0">
+      <div class="event-media">
+        <img src="images/events/3.jpg" alt="Fresh herbs and tools">
+      </div>
+      <div class="event-body">
+        <div class="event-date">Oct 10, 2025</div>
+        <h3>Herb Garden Basics</h3>
+        <p class="event-type">Workshop</p>
+        <p class="event-price">$30</p>
+        <p class="event-spots">Spots Left: 3</p>
+        <button
+          class="btn-primary view-details"
+          data-title="Herb Garden Basics"
+          data-date="Oct 10, 2025"
+          data-price="$30"
+          data-img="images/events/3.jpg"
+          data-desc="Grow fresh herbs at home for cooking and cocktails — indoors or on a balcony."
+          data-points='["Choosing hardy varieties","Sun & watering schedules","Harvesting for flavor"]'
+        >View Details</button>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="event-card" tabindex="0">
+      <div class="event-media">
+        <img src="images/events/4.jpg" alt="Repotting a plant">
+      </div>
+      <div class="event-body">
+        <div class="event-date">Aug 22, 2025</div>
+        <h3>Repotting 101</h3>
+        <p class="event-type">Care Basics</p>
+        <p class="event-price">$18</p>
+        <p class="event-spots">Spots Left: 10</p>
+        <button
+          class="btn-primary view-details"
+          data-title="Repotting 101"
+          data-date="Aug 22, 2025"
+          data-price="$18"
+          data-img="images/events/4.jpg"
+          data-desc="When and how to repot without stressing your plants — hands-on demos included."
+          data-points='["Right pot & soil choices","Root health checks","Aftercare routine"]'
+        >View Details</button>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="event-card" tabindex="0">
+      <div class="event-media">
+        <img src="images/events/5.jpg" alt="Propagation cuttings in water">
+      </div>
+      <div class="event-body">
+        <div class="event-date">Aug 29, 2025</div>
+        <h3>Propagation Lab</h3>
+        <p class="event-type">Hands-on Lab</p>
+        <p class="event-price">$22</p>
+        <p class="event-spots">Spots Left: 7</p>
+        <button
+          class="btn-primary view-details"
+          data-title="Propagation Lab"
+          data-date="Aug 29, 2025"
+          data-price="$22"
+          data-img="images/events/5.jpg"
+          data-desc="Multiply your plant collection using water and soil propagation — take-home cuttings included."
+          data-points='["Node identification","Water vs. soil rooting","Best species to start with"]'
+        >View Details</button>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="event-card" tabindex="0">
+      <div class="event-media">
+        <img src="images/events/6.jpg" alt="Kokedama moss ball">
+      </div>
+      <div class="event-body">
+        <div class="event-date">Sep 20, 2025</div>
+        <h3>Kokedama String Garden</h3>
+        <p class="event-type">Creative</p>
+        <p class="event-price">$28</p>
+        <p class="event-spots">Spots Left: 6</p>
+        <button
+          class="btn-primary view-details"
+          data-title="Kokedama String Garden"
+          data-date="Sep 20, 2025"
+          data-price="$28"
+          data-img="images/events/6.jpg"
+          data-desc="Craft Japanese-style moss ball planters — beautiful hanging or tabletop displays."
+          data-points='["All supplies provided","Care & misting tips","Display ideas"]'
+        >View Details</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Featured Event -->
+<section class="featured-event" aria-label="Featured Event">
+  <h2>Featured Event</h2>
+  <div class="featured-content">
+    <img src="images/events/5.jpg" alt="Terrarium Workshop" />
+    <div class="featured-text">
+      <h3>Build Your Own Terrarium</h3>
+      <p>Learn how to create your own beautiful terrarium from scratch. Perfect for beginners and plant lovers!</p>
+      <p><strong>Date:</strong> August 15, 2025</p>
+      <p><strong>Price:</strong> $25</p>
+      <button
+        class="btn-primary view-details"
+        data-title="Build Your Own Terrarium"
+        data-date="Aug 15, 2025"
+        data-price="$25"
+        data-img="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80"
+        data-desc="Create a lush glass garden from scratch. We’ll cover layering, plant selection, and long-term care."
+        data-points='["All materials included","Take home your terrarium","Beginner friendly"]'
+      >View Details</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer--bar" role="contentinfo">
+  <div class="footer-line footer-info">
+    <span aria-hidden="true">📍</span>
+    <span>123 Green Street, Plantville</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span aria-hidden="true">🏪</span>
+    <span>Mon–Sat: 6am–5pm</span>
+  </div>
+
+  <div class="footer-line footer-meta">
+    <span>© <span id="year"></span> Bloom & Brew</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span>Follow us:</span>
+
+    <a class="icon-btn" href="#" aria-label="Facebook">
+      <img class="icon" src="images/icons/facebook.svg" alt="">
+    </a>
+    <a class="icon-btn" href="#" aria-label="Instagram">
+      <img class="icon" src="images/icons/instagram.svg" alt="">
+    </a>
+    <a class="icon-btn" href="#/" aria-label="Twitter / X">
+      <img class="icon" src="images/icons/x.svg" alt="">
+    </a>
+  </div>
+</footer>
+
+<!-- Event Details Modal -->
+<div id="eventModal" class="event-modal" role="dialog" aria-modal="true" aria-labelledby="emTitle" hidden>
+  <div class="em-backdrop"></div>
+  <div class="em-dialog" role="document">
+    <button class="em-close" aria-label="Close">×</button>
+    <div class="em-media">
+      <img id="emImg" src="" alt="">
+    </div>
+    <div class="em-body">
+      <h3 id="emTitle">Event Title</h3>
+      <div class="em-meta" id="emMeta">Date · Price</div>
+      <p class="em-desc" id="emDesc"></p>
+      <ul class="em-list" id="emList"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Event Details modal logic (opens only via "View Details" buttons)
+  (function(){
+    const modal = document.getElementById('eventModal');
+    const img   = document.getElementById('emImg');
+    const title = document.getElementById('emTitle');
+    const meta  = document.getElementById('emMeta');
+    const desc  = document.getElementById('emDesc');
+    const list  = document.getElementById('emList');
+
+    function openFrom(btn){
+      const t = btn.dataset.title || 'Event';
+      const d = btn.dataset.date  || '';
+      const p = btn.dataset.price || '';
+      const i = btn.dataset.img   || '';
+      const x = btn.dataset.desc  || '';
+      let pts = [];
+      try { pts = JSON.parse(btn.dataset.points || '[]'); } catch(e){ pts = []; }
+
+      title.textContent = t;
+      meta.textContent  = [d,p].filter(Boolean).join(' · ');
+      desc.textContent  = x;
+      img.src = i; img.alt = t;
+
+      list.innerHTML = '';
+      pts.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = s;
+        list.appendChild(li);
+      });
+
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden','false');
+      modal.querySelector('.em-close').focus();
+    }
+
+    function closeModal(){
+      modal.hidden = true;
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    document.querySelectorAll('.view-details').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        openFrom(btn);
+      });
+    });
+
+    modal.addEventListener('click', e => {
+      if (e.target.classList.contains('em-backdrop') || e.target.classList.contains('em-close')) {
+        closeModal();
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (!modal.hidden && e.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+
+<!-- Reuse the same hamburger script used on other pages -->
+<script src="assets/nav.js" defer></script>
+</body>
+</html>

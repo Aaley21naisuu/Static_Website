@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us | Bloom & Brew</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+
+    /* Contact layout */
+    .contact-wrapper{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;padding:16px}
+    @media (max-width:900px){ .contact-wrapper{grid-template-columns:1fr} }
+    .input-group input,.input-group textarea{width:100%}
+  </style>
+
+  <script>
+    function validateContactForm() {
+      const form = document.forms["contactForm"];
+      const name = form["name"].value.trim();
+      const email = form["email"].value.trim();
+      const subject = form["subject"].value.trim();
+      const message = form["message"].value.trim();
+
+      if (!name) { alert("Please enter your name."); form["name"].focus(); return false; }
+      if (!email) { alert("Please enter your email."); form["email"].focus(); return false; }
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) { alert("Please enter a valid email address."); form["email"].focus(); return false; }
+      if (!subject) { alert("Please enter the subject."); form["subject"].focus(); return false; }
+      if (message.length < 10) { alert("Please enter a message of at least 10 characters."); form["message"].focus(); return false; }
+
+      alert("Thank you for your message! We will get back to you soon.");
+      form.reset();
+      return false; // change to true to actually submit or connect backend
+    }
+  </script>
+</head>
+<body class="contact-page">
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Bloom & Brew logo" width="36" height="36" />
+      <span>Bloom & Brew</span>
+    </a>
+
+    <!-- Hamburger -->
+    <button class="nav-toggle" aria-label="Open menu" aria-controls="primaryNav" aria-expanded="false">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+
+    <nav aria-label="Primary">
+      <ul class="nav" id="primaryNav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="contact-intro" role="banner" aria-label="Contact introduction">
+    <h1>We’d love to hear from you!</h1>
+    <p>Questions, feedback, or just want to say hello? Use the form or visit us at Bloom & Brew Café.</p>
+  </section>
+
+  <section class="contact-wrapper">
+    <form
+      name="contactForm"
+      id="contactForm"
+      method="post"
+      action="#"
+      onsubmit="return validateContactForm()"
+      aria-label="Contact form"
+      novalidate
+    >
+      <fieldset>
+        <legend>Send us a message</legend>
+
+        <div class="input-group">
+          <label for="name">Name <span class="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" />
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+
+        <div class="input-group">
+          <label for="subject">Subject <span class="required">*</span></label>
+          <input type="text" id="subject" name="subject" placeholder="Subject of your message" autocomplete="off" />
+        </div>
+
+        <div class="input-group">
+          <label for="message">Message <span class="required">*</span></label>
+          <textarea id="message" name="message" rows="6" placeholder="Write your message here..." autocomplete="off"></textarea>
+        </div>
+
+        <button type="submit" aria-label="Send message">Send Message</button>
+      </fieldset>
+    </form>
+
+    <aside class="store-info" aria-label="Store contact information">
+      <h2>Visit or Contact Us</h2>
+      <address>
+        <strong>Bloom & Brew Café</strong><br />
+        123 Green Street, Plantville, Sydney NSW 3000<br />
+        Australia
+      </address>
+
+      <section class="hours">
+        <h3>Opening Hours</h3>
+        <ul>
+          <li><strong>Mon - Fri:</strong> 8am – 8pm</li>
+          <li><strong>Saturday:</strong> 9am – 6pm</li>
+          <li><strong>Sunday:</strong> Closed</li>
+        </ul>
+      </section>
+
+      <section class="contact-methods">
+        <h3>Contact Info</h3>
+        <p><strong>Phone:</strong> <a href="tel:+61450494657">+61 450 494 657</a></p>
+        <p><strong>Email:</strong> <a href="mailto:contact@bloomandbrew.com">contact@bloomandbrew.com</a></p>
+      </section>
+    </aside>
+  </section>
+</main>
+
+<footer class="footer--bar" role="contentinfo">
+  <div class="footer-line footer-info">
+    <span aria-hidden="true">📍</span>
+    <span>123 Green Street, Plantville</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span aria-hidden="true">🏪</span>
+    <span>Mon–Sat: 6am–5pm</span>
+  </div>
+
+  <div class="footer-line footer-meta">
+    <span>© <span id="year"></span> Bloom & Brew</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span>Follow us:</span>
+
+    <a class="icon-btn" href="#" aria-label="Facebook">
+      <img class="icon" src="images/icons/facebook.svg" alt="">
+    </a>
+    <a class="icon-btn" href="#" aria-label="Instagram">
+      <img class="icon" src="images/icons/instagram.svg" alt="">
+    </a>
+    <a class="icon-btn" href="#/" aria-label="Twitter / X">
+      <img class="icon" src="images/icons/x.svg" alt="">
+    </a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<!-- Shared hamburger behavior -->
+<script src="assets/nav.js" defer></script>
+</body>
+</html>

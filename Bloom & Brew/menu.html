@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloom & Brew | Our Café Menu</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+ 
+  <style>
+
+    /* --- Tabs / grids --- */
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 16px}
+    .tab-btn{padding:10px 14px;border:1px solid #cfd8cf;background:#fff;border-radius:999px;cursor:pointer}
+    .tab-btn.active{background:#1f3528;color:#fff;border-color:#1f3528}
+    .tab-content{display:none;padding:8px 16px 24px}
+    .tab-content.active{display:block}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    @media (max-width:960px){ .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    @media (max-width:600px){ .menu-grid{grid-template-columns:1fr} }
+
+    /* collapse to first 3 items initially */
+    .menu-grid.collapsed .menu-card:nth-child(n+4){display:none}
+
+    .grid-cta{display:flex;justify-content:center;margin-top:10px}
+    .btn-view-all{border:1px solid #cfd8cf;background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer}
+    .btn-view-all:disabled{opacity:.6;cursor:not-allowed}
+
+    .menu-card img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+    .menu-card{background:#fff;border:1px solid #e6eee6;border-radius:14px;padding:12px}
+
+    /* Item modals default price label color */
+    .price-val,.info-from span{font-weight:600}
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Bloom & Brew logo" width="36" height="36" />
+      <span>Bloom & Brew</span>
+    </a>
+
+    <!-- Hamburger -->
+<button class="nav-toggle" aria-label="Open menu" aria-controls="primaryNav" aria-expanded="false">
+  <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+<nav aria-label="Primary">
+      <ul class="nav" id="primaryNav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active" aria-current="page">Menu</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Banner -->
+<section class="menu-hero">
+  <div class="menu-hero-text">
+    <h1>Our Café Menu</h1>
+    <p>Enjoy fresh coffee and delicious snacks, with plant-inspired vibes.</p>
+  </div>
+</section>
+
+<!-- Tabs -->
+<section class="menu-section">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="hot">Hot Drinks</button>
+    <button class="tab-btn" data-tab="cold">Cold Drinks</button>
+    <button class="tab-btn" data-tab="teas">Teas</button>
+    <button class="tab-btn" data-tab="snacks">Snacks & Pastries</button>
+    <button class="tab-btn" data-tab="seasonal">Seasonal / Limited</button>
+  </div>
+
+  <!-- HOT -->
+  <div class="tab-content active" id="hot">
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="images/menu/1.jpg" alt="Vanilla Latte" />
+        <h3>Vanilla Latte <span class="icons">☕ GF</span></h3>
+        <p class="description">Rich espresso blended with steamed milk and vanilla syrup.</p>
+        <p class="price">$2.50</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/2.jpg" alt="Espresso" />
+        <h3>Espresso <span class="icons">☕ GF</span></h3>
+        <p class="description">Strong and bold, pure espresso shot.</p>
+        <p class="price">$1.80</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/3.jpg" alt="Espresso" />
+        <h3>Espresso <span class="icons">☕ GF</span></h3>
+        <p class="description">Strong and bold, pure espresso shot.</p>
+        <p class="price">$1.80</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/4.jpg" alt="Espresso" />
+        <h3>Espresso <span class="icons">☕ GF</span></h3>
+        <p class="description">Strong and bold, pure espresso shot.</p>
+        <p class="price">$1.80</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/5.jpg" alt="Espresso" />
+        <h3>Espresso <span class="icons">☕ GF</span></h3>
+        <p class="description">Strong and bold, pure espresso shot.</p>
+        <p class="price">$1.80</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- COLD -->
+  <div class="tab-content" id="cold">
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="images/menu/6.jpg" alt="Iced Americano" />
+        <h3>Iced Americano <span class="icons">☕ GF</span></h3>
+        <p class="description">Espresso poured over ice with water.</p>
+        <p class="price">$2.20</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/7.jpg" alt="Cold Brew" />
+        <h3>Cold Brew <span class="icons">☕ GF</span></h3>
+        <p class="description">Smooth, slow-brewed coffee served cold.</p>
+        <p class="price">$2.60</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/8.jpg" alt="Cold Brew" />
+        <h3>Cold Brew <span class="icons">☕ GF</span></h3>
+        <p class="description">Smooth, slow-brewed coffee served cold.</p>
+        <p class="price">$2.60</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/9.jpg" alt="Cold Brew" />
+        <h3>Cold Brew <span class="icons">☕ GF</span></h3>
+        <p class="description">Smooth, slow-brewed coffee served cold.</p>
+        <p class="price">$2.60</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- TEAS -->
+  <div class="tab-content" id="teas">
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="images/menu/1.jpg" alt="Matcha Latte" />
+        <h3>Matcha Latte <span class="icons">☕ Vegan GF</span></h3>
+        <p class="description">Japanese green tea powder with steamed milk.</p>
+        <p class="price">$2.80</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/5.jpg" alt="Chamomile Tea" />
+        <h3>Chamomile Tea <span class="icons">GF</span></h3>
+        <p class="description">Herbal and calming tea brewed fresh.</p>
+        <p class="price">$2.00</p>
+      </article>
+
+      <!-- duplicates kept as your placeholder items -->
+      <article class="menu-card">
+        <img src="images/menu/9.jpg" alt="Chamomile Tea" />
+        <h3>Chamomile Tea <span class="icons">GF</span></h3>
+        <p class="description">Herbal and calming tea brewed fresh.</p>
+        <p class="price">$2.00</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/7.jpg" alt="Chamomile Tea" />
+        <h3>Chamomile Tea <span class="icons">GF</span></h3>
+        <p class="description">Herbal and calming tea brewed fresh.</p>
+        <p class="price">$2.00</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/1.jpg" alt="Chamomile Tea" />
+        <h3>Chamomile Tea <span class="icons">GF</span></h3>
+        <p class="description">Herbal and calming tea brewed fresh.</p>
+        <p class="price">$2.00</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/8.jpg" alt="Chamomile Tea" />
+        <h3>Chamomile Tea <span class="icons">GF</span></h3>
+        <p class="description">Herbal and calming tea brewed fresh.</p>
+        <p class="price">$2.00</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/2.jpg" alt="Chamomile Tea" />
+        <h3>Chamomile Tea <span class="icons">GF</span></h3>
+        <p class="description">Herbal and calming tea brewed fresh.</p>
+        <p class="price">$2.00</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- SNACKS -->
+  <div class="tab-content" id="snacks">
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="images/menu/7.jpg" alt="Almond Croissant" />
+        <h3>Almond Croissant <span class="icons">Contains Nuts</span></h3>
+        <p class="description">Flaky pastry filled with almond cream.</p>
+        <p class="price">$1.50</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/3.jpg" alt="Vegan Banana Bread" />
+        <h3>Vegan Banana Bread <span class="icons">☕ Vegan GF</span></h3>
+        <p class="description">Moist and sweet banana bread, dairy free.</p>
+        <p class="price">$1.40</p>
+      </article>
+
+      <!-- duplicates kept -->
+      <article class="menu-card">
+        <img src="images/menu/6.jpg" alt="Vegan Banana Bread" />
+        <h3>Vegan Banana Bread <span class="icons">☕ Vegan GF</span></h3>
+        <p class="description">Moist and sweet banana bread, dairy free.</p>
+        <p class="price">$1.40</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/9.jpg" alt="Vegan Banana Bread" />
+        <h3>Vegan Banana Bread <span class="icons">☕ Vegan GF</span></h3>
+        <p class="description">Moist and sweet banana bread, dairy free.</p>
+        <p class="price">$1.40</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/3.jpg" alt="Vegan Banana Bread" />
+        <h3>Vegan Banana Bread <span class="icons">☕ Vegan GF</span></h3>
+        <p class="description">Moist and sweet banana bread, dairy free.</p>
+        <p class="price">$1.40</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- SEASONAL -->
+  <div class="tab-content" id="seasonal">
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="images/menu/4.jpg" alt="Pumpkin Spice Latte" />
+        <h3>Pumpkin Spice Latte <span class="icons">☕ GF</span></h3>
+        <p class="description">Fall favorite with warm spices and steamed milk.</p>
+        <p class="price">$3.00</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/2.jpg" alt="Watermelon Mint Cooler" />
+        <h3>Watermelon Mint Cooler <span class="icons">Vegan GF</span></h3>
+        <p class="description">Refreshing summer drink with fresh watermelon and mint.</p>
+        <p class="price">$2.20</p>
+      </article>
+
+      <!-- duplicates kept -->
+      <article class="menu-card">
+        <img src="images/menu/7.jpg" alt="Watermelon Mint Cooler" />
+        <h3>Watermelon Mint Cooler <span class="icons">Vegan GF</span></h3>
+        <p class="description">Refreshing summer drink with fresh watermelon and mint.</p>
+        <p class="price">$2.20</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/4.jpg" alt="Watermelon Mint Cooler" />
+        <h3>Watermelon Mint Cooler <span class="icons">Vegan GF</span></h3>
+        <p class="description">Refreshing summer drink with fresh watermelon and mint.</p>
+        <p class="price">$2.20</p>
+      </article>
+
+      <article class="menu-card">
+        <img src="images/menu/6.jpg" alt="Watermelon Mint Cooler" />
+        <h3>Watermelon Mint Cooler <span class="icons">Vegan GF</span></h3>
+        <p class="description">Refreshing summer drink with fresh watermelon and mint.</p>
+        <p class="price">$2.20</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Sustainability Note -->
+<section class="sustainability">
+  <h2>Committed to Sustainability</h2>
+  <p>We use compostable packaging and partner with local farms to bring you fresh, eco-friendly products.</p>
+</section>
+
+<footer class="footer--bar" role="contentinfo">
+  <div class="footer-line footer-info">
+    <span aria-hidden="true">📍</span>
+    <span>123 Green Street, Plantville</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span aria-hidden="true">🏪</span>
+    <span>Mon–Sat: 6am–5pm</span>
+  </div>
+  <div class="footer-line footer-meta">
+    <span>© <span id="year"></span> Bloom & Brew</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span>Follow us:</span>
+    <a class="icon-btn" href="#" aria-label="Facebook"><img class="icon" src="images/icons/facebook.svg" alt=""></a>
+    <a class="icon-btn" href="#" aria-label="Instagram"><img class="icon" src="images/icons/instagram.svg" alt=""></a>
+    <a class="icon-btn" href="#/" aria-label="Twitter / X"><img class="icon" src="images/icons/x.svg" alt=""></a>
+  </div>
+</footer>
+
+<!-- Item Customize Modal -->
+<div id="itemModal" class="item-modal" aria-hidden="true">
+  <div class="item-dialog" role="dialog" aria-labelledby="itemTitle" aria-modal="true">
+    <button class="modal-close" aria-label="Close">×</button>
+
+    <div class="item-media"><img id="itemImg" alt=""></div>
+
+    <div class="item-body">
+      <h3 id="itemTitle"></h3>
+      <p id="itemDesc" class="muted"></p>
+
+      <form id="itemForm">
+        <div id="optionMount"></div>
+
+        <div class="qty-row">
+          <label for="itemQty">Qty</label>
+          <div class="qty">
+            <button type="button" class="qty-minus" aria-label="Decrease">−</button>
+            <input id="itemQty" name="qty" type="number" value="1" min="1" />
+            <button type="button" class="qty-plus" aria-label="Increase">+</button>
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-label">Total</div>
+          <div id="itemPrice" class="price-val">$0</div>
+        </div>
+
+        <button type="submit" class="btn-add">Add to cart</button>
+      </form>
+    </div>
+  </div>
+  <div class="item-backdrop"></div>
+</div>
+
+<!-- Item Info Modal (read-only) -->
+<div id="itemInfo" class="item-modal" aria-hidden="true">
+  <div class="item-dialog" role="dialog" aria-labelledby="infoTitle" aria-modal="true">
+    <button class="modal-close" aria-label="Close">×</button>
+
+    <div class="item-media"><img id="infoImg" alt=""></div>
+
+    <div class="item-body">
+      <h3 id="infoTitle"></h3>
+      <p id="infoDesc" class="muted"></p>
+
+      <div class="info-from">From <span id="infoPrice">$0</span></div>
+      <div id="infoGroups"></div>
+
+      <p class="muted" style="margin-top:.75rem">Options shown indicate what can be requested.</p>
+      <button type="button" class="btn-add" id="infoCloseBtn">Close</button>
+    </div>
+  </div>
+  <div class="item-backdrop"></div>
+</div>
+
+<!-- Scripts -->
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<!-- Tabs + collapse -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Tabs
+  const tabs = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Collapse / View all per tab
+  const COLLAPSE_COUNT = 3;
+  document.querySelectorAll('.tab-content').forEach(section => {
+    const grid = section.querySelector('.menu-grid');
+    if (!grid) return;
+
+    const cards = grid.querySelectorAll('.menu-card');
+    const hiddenCount = Math.max(0, cards.length - COLLAPSE_COUNT);
+
+    grid.classList.add('collapsed'); // start collapsed
+
+    const wrap = document.createElement('div');
+    wrap.className = 'grid-cta';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn--light';
+    btn.textContent = hiddenCount > 0 ? `View all (${hiddenCount})` : 'View all';
+    if (hiddenCount === 0) btn.disabled = true;
+    wrap.appendChild(btn);
+    section.appendChild(wrap);
+
+    btn.addEventListener('click', () => {
+      const isCollapsed = grid.classList.contains('collapsed');
+      grid.classList.toggle('collapsed', !isCollapsed); // toggle
+      btn.textContent = isCollapsed ? 'Show less'
+                                    : (hiddenCount > 0 ? `View all (${hiddenCount})` : 'View all');
+    });
+  });
+});
+</script>
+
+
+<!-- Your menu modal logic -->
+<script src="assets/menu.js" defer></script>
+<!-- Hamburger logic (shared) -->
+<script src="assets/nav.js" defer></script>
+<script src="assets/ui.js" defer></script>
+</body>
+</html>

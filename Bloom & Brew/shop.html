@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloom & Brew | Shop Plants & Accessories</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+
+  <style>
+
+    /* --- Filters layout --- */
+    .shop-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:16px}
+    .filter-group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .filter-group.checkboxes{gap:16px}
+
+    /* --- Product grid --- */
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:16px}
+    .product-card{display:flex;flex-direction:column;border:1px solid #e6eee6;border-radius:14px;padding:12px;background:#fff}
+    .product-image-wrapper img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+    .price{font-weight:700}
+    .view-details{margin-top:auto}
+
+    /* --- Shop hero spacing --- */
+    .shop-hero{padding: clamp(40px,7vw,80px) 16px;text-align:center}
+
+    /* --- Modal: consistent size + visible close --- */
+    .item-modal .item-dialog{
+      width:min(92vw,720px);
+      max-height:min(86vh,880px);
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      border-radius:16px;
+      overflow:hidden;
+    }
+    .item-modal .item-media{max-height:100%;overflow:hidden}
+    .item-modal .item-media img{width:100%;height:100%;object-fit:cover}
+    .item-modal .item-body{padding:18px 16px;overflow:auto}
+    @media (max-width:700px){
+      .item-modal .item-dialog{grid-template-columns:1fr;max-height:88vh}
+      .item-modal .item-media{height:240px}
+    }
+
+    /* Make the modal close (×) always dark/visible */
+    .item-dialog .modal-close{color:#1f2937;opacity:.95}
+    .item-dialog .modal-close:hover,.item-dialog .modal-close:focus{color:#111;opacity:1}
+  </style>
+</head>
+<body class="shop-page">
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Bloom & Brew logo" width="36" height="36" />
+      <span>Bloom & Brew</span>
+    </a>
+
+    <!-- NEW: hamburger -->
+    <button class="nav-toggle" aria-label="Open menu" aria-controls="primaryNav" aria-expanded="false">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+
+    <nav aria-label="Primary">
+      <ul class="nav" id="primaryNav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="shop.html" class="active" aria-current="page">Shop</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Shop Hero -->
+<section class="shop-hero" role="img" aria-label="Lush green plants in a bright urban indoor setting">
+  <div class="shop-hero-text">
+    <h1>Your Urban Jungle Starts Here</h1>
+  </div>
+</section>
+
+<!-- Filters -->
+<section class="shop-filters" aria-label="Product Filters">
+  <div class="filter-group">
+    <label for="category-select">Category:</label>
+    <select id="category-select" aria-controls="product-grid" aria-label="Filter products by category">
+      <option value="all">All</option>
+      <option value="indoor">Indoor Plants</option>
+      <option value="pots">Pots</option>
+      <option value="tools">Tools</option>
+      <option value="gifts">Gifts</option>
+      <option value="easycare">Easy Care</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="price-range">Max Price:</label>
+    <input type="range" id="price-range" min="10" max="200" step="5" value="200" />
+    <span id="price-display">$ 200</span>
+  </div>
+
+  <div class="filter-group checkboxes">
+    <label><input type="checkbox" id="pet-friendly" /> Pet-Friendly</label>
+    <label><input type="checkbox" id="low-light" /> Low Light</label>
+    <label><input type="checkbox" id="small-size" /> Small Size</label>
+  </div>
+</section>
+
+<!-- Products (10 total) -->
+<section id="product-grid" class="product-grid" aria-live="polite" aria-label="Shop Products">
+  <!-- 1 -->
+  <article class="product-card" data-category="indoor" data-price="120" data-petfriendly="true" data-light="bright" data-size="medium"
+           data-desc="Popular indoor tree with big glossy leaves; great statement plant for bright rooms."
+           data-water="Every 5–7 days" data-sun="Bright Indirect" data-care="Medium" data-sizeinfo="Medium (60–90 cm)" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/1.jpg" alt="Fiddle Leaf Fig Plant" />
+      <span class="tag best-seller">Best Seller</span>
+    </div>
+    <h3>Fiddle Leaf Fig</h3>
+    <p class="price">$ 120</p>
+    <button class="btn view-details" aria-label="View details for Fiddle Leaf Fig">View Details</button>
+  </article>
+
+  <!-- 2 -->
+  <article class="product-card" data-category="pots" data-price="35" data-petfriendly="true" data-light="low" data-size="small"
+           data-desc="Matte ceramic planter with drainage hole; perfect for desktops and windowsills."
+           data-water="—" data-sun="—" data-care="Easy" data-sizeinfo="Diameter 12 cm" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/2.jpg" alt="Ceramic Plant Pot" />
+      <span class="tag new">New</span>
+    </div>
+    <h3>Ceramic Pot</h3>
+    <p class="price">$ 35</p>
+    <button class="btn view-details" aria-label="View details for Ceramic Pot">View Details</button>
+  </article>
+
+  <!-- 3 -->
+  <article class="product-card" data-category="easycare" data-price="60" data-petfriendly="true" data-light="low" data-size="small"
+           data-desc="Extremely hardy air-purifying plant; tolerates low light and infrequent watering."
+           data-water="Every 2–3 weeks" data-sun="Low / Indirect" data-care="Easy" data-sizeinfo="Small (20–30 cm)" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/10.jpg" alt="Snake Plant" />
+      <span class="tag best-seller">Best Seller</span>
+    </div>
+    <h3>Snake Plant</h3>
+    <p class="price">$ 60</p>
+    <button class="btn view-details" aria-label="View details for Snake Plant">View Details</button>
+  </article>
+
+  <!-- 4 -->
+  <article class="product-card" data-category="tools" data-price="45" data-petfriendly="true" data-light="high" data-size="small"
+           data-desc="Sturdy steel set with ergonomic handles for pruning and potting."
+           data-water="—" data-sun="—" data-care="Easy" data-sizeinfo="3-piece set" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/3.jpg" alt="Gardening Tools Set" />
+    </div>
+    <h3>Gardening Tools Set</h3>
+    <p class="price">$ 45</p>
+    <button class="btn view-details" aria-label="View details for Gardening Tools Set">View Details</button>
+  </article>
+
+  <!-- 5 -->
+  <article class="product-card" data-category="indoor" data-price="85" data-petfriendly="false" data-light="medium" data-size="medium"
+           data-desc="Iconic split leaves; thrives with bright, indirect light and weekly watering."
+           data-water="Weekly" data-sun="Medium / Indirect" data-care="Medium" data-sizeinfo="Medium (70–100 cm)" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/4.jpg" alt="Monstera Deliciosa" />
+    </div>
+    <h3>Monstera Deliciosa</h3>
+    <p class="price">$ 85</p>
+    <button class="btn view-details" aria-label="View details for Monstera Deliciosa">View Details</button>
+  </article>
+
+  <!-- 6 -->
+  <article class="product-card" data-category="easycare" data-price="30" data-petfriendly="false" data-light="low" data-size="small"
+           data-desc="Fast-growing trailing plant; very forgiving and great for shelves."
+           data-water="Every 1–2 weeks" data-sun="Low to Medium" data-care="Easy" data-sizeinfo="Trailing (15–30 cm)" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/5.jpg" alt="Golden Pothos" />
+    </div>
+    <h3>Golden Pothos</h3>
+    <p class="price">$ 30</p>
+    <button class="btn view-details" aria-label="View details for Golden Pothos">View Details</button>
+  </article>
+
+  <!-- 7 -->
+  <article class="product-card" data-category="easycare" data-price="75" data-petfriendly="false" data-light="low" data-size="small"
+           data-desc="Glossy leaves, drought tolerant, and thrives in low light."
+           data-water="Every 2–3 weeks" data-sun="Low / Indirect" data-care="Easy" data-sizeinfo="Small (20–40 cm)" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/6.jpg" alt="ZZ Plant" />
+    </div>
+    <h3>ZZ Plant</h3>
+    <p class="price">$ 75</p>
+    <button class="btn view-details" aria-label="View details for ZZ Plant">View Details</button>
+  </article>
+
+  <!-- 8 -->
+  <article class="product-card" data-category="easycare" data-price="25" data-petfriendly="false" data-light="high" data-size="small"
+           data-desc="Succulent favorite; loves bright light and minimal watering."
+           data-water="Every 2–3 weeks" data-sun="Bright / Direct" data-care="Easy" data-sizeinfo="Small (15–25 cm)" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/7.jpg" alt="Aloe Vera" />
+    </div>
+    <h3>Aloe Vera</h3>
+    <p class="price">$ 25</p>
+    <button class="btn view-details" aria-label="View details for Aloe Vera">View Details</button>
+  </article>
+
+  <!-- 9 -->
+  <article class="product-card" data-category="indoor" data-price="50" data-petfriendly="false" data-light="low" data-size="small"
+           data-desc="Elegant white blooms; appreciates consistently moist soil and low to medium light."
+           data-water="Weekly" data-sun="Low to Medium" data-care="Medium" data-sizeinfo="Small (25–40 cm)" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/8.jpg" alt="Peace Lily" />
+    </div>
+    <h3>Peace Lily</h3>
+    <p class="price">$ 50</p>
+    <button class="btn view-details" aria-label="View details for Peace Lily">View Details</button>
+  </article>
+
+  <!-- 10 -->
+  <article class="product-card" data-category="gifts" data-price="150" data-petfriendly="true" data-light="medium" data-size="small"
+           data-desc="Beginner-friendly bonsai kit—includes pot, pruning shears, and care guide."
+           data-water="Keep lightly moist" data-sun="Medium / Bright Indirect" data-care="Medium" data-sizeinfo="Starter set" tabindex="0">
+    <div class="product-image-wrapper">
+      <img src="images/plant/9.jpg" alt="Bonsai Starter Kit" />
+    </div>
+    <h3>Bonsai Starter Kit</h3>
+    <p class="price">$ 150</p>
+    <button class="btn view-details" aria-label="View details for Bonsai Starter Kit">View Details</button>
+  </article>
+</section>
+
+<!-- Loyalty -->
+<section class="loyalty-callout" aria-label="Loyalty Program" style="padding:16px;text-align:center">
+  <h2>Earn 🌿 Bloom Points with Every Purchase</h2>
+  <p>Join our loyalty program and enjoy discounts, early access, and more!</p>
+  <a href="contact.html" class="btn">Join Now</a>
+</section>
+
+<!-- Footer -->
+<footer class="footer--bar" role="contentinfo">
+  <div class="footer-line footer-info">
+    <span aria-hidden="true">📍</span>
+    <span>123 Green Street, Plantville</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span aria-hidden="true">🏪</span>
+    <span>Mon–Sat: 6am–5pm</span>
+  </div>
+  <div class="footer-line footer-meta">
+    <span>© <span id="year"></span> Bloom & Brew</span>
+    <span class="sep" aria-hidden="true">|</span>
+    <span>Follow us:</span>
+    <a class="icon-btn" href="#" aria-label="Facebook"><img class="icon" src="images/icons/facebook.svg" alt=""></a>
+    <a class="icon-btn" href="#" aria-label="Instagram"><img class="icon" src="images/icons/instagram.svg" alt=""></a>
+    <a class="icon-btn" href="#/" aria-label="Twitter / X"><img class="icon" src="images/icons/x.svg" alt=""></a>
+  </div>
+</footer>
+
+<!-- Modal shell (filled by JS) -->
+<div class="item-modal" id="itemModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="item-backdrop" data-close></div>
+  <div class="item-dialog" role="document" tabindex="-1">
+    <button class="modal-close" aria-label="Close" data-close>&times;</button>
+    <div class="item-media"><img alt="" /></div>
+    <div class="item-body">
+      <h3></h3>
+      <p class="muted"></p>
+      <div class="specs" id="specs"></div>
+      <div class="price-row">
+        <strong class="price-label">Price</strong>
+        <div class="price-val"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="script.js"></script>
+<script src="assets/shop.js"></script>
+<script src="assets/nav.js" defer></script>
+
+<!-- Filters / range logic -->
+<script>
+  const priceRange = document.getElementById("price-range");
+  const priceDisplay = document.getElementById("price-display");
+
+  priceRange.addEventListener("input", () => {
+    priceDisplay.textContent = `$ ${priceRange.value}`;
+    filterProducts();
+  });
+
+  const categorySelect = document.getElementById("category-select");
+  const petFriendlyCheck = document.getElementById("pet-friendly");
+  const lowLightCheck = document.getElementById("low-light");
+  const smallSizeCheck = document.getElementById("small-size");
+
+  categorySelect.addEventListener("change", filterProducts);
+  petFriendlyCheck.addEventListener("change", filterProducts);
+  lowLightCheck.addEventListener("change", filterProducts);
+  smallSizeCheck.addEventListener("change", filterProducts);
+
+  function filterProducts() {
+    const category = categorySelect.value;
+    const maxPrice = parseInt(priceRange.value);
+    const petFriendly = petFriendlyCheck.checked;
+    const lowLight = lowLightCheck.checked;
+    const smallSize = smallSizeCheck.checked;
+
+    document.querySelectorAll(".product-card").forEach(product => {
+      const prodCategory = product.getAttribute("data-category");
+      const prodPrice = parseInt(product.getAttribute("data-price"));
+      const prodPetFriendly = product.getAttribute("data-petfriendly") === "true";
+      const prodLight = product.getAttribute("data-light");
+      const prodSize = product.getAttribute("data-size");
+
+      let visible = true;
+      if (category !== "all" && prodCategory !== category) visible = false;
+      if (prodPrice > maxPrice) visible = false;
+      if (petFriendly && !prodPetFriendly) visible = false;
+      if (lowLight && prodLight !== "low") visible = false;
+      if (smallSize && prodSize !== "small") visible = false;
+
+      product.style.display = visible ? "flex" : "none";
+    });
+  }
+  filterProducts();
+</script>
+</body>
+</html>
